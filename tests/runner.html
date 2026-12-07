@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Extension Test Runner</title>
+  </head>
+  <body>
+    <pre id="test-report" data-done="false"></pre>
+    <script type="module">
+      import { createTestRunner } from './test-harness.js';
+      import { registerPromptTests } from './prompts.test.js';
+      import { registerGeminiClientTests } from './gemini-client.test.js';
+      import { registerContentScriptTests } from './content-script.test.js';
+      import { registerServiceWorkerTests } from './service-worker.test.js';
+
+      const runner = createTestRunner();
+      registerPromptTests(runner.test);
+      registerGeminiClientTests(runner.test);
+      registerContentScriptTests(runner.test);
+      registerServiceWorkerTests(runner.test);
+
+      runner
+        .run()
+        .then((summary) => {
+          const el = document.getElementById('test-report');
+          el.textContent = JSON.stringify(summary, null, 2);
+          el.dataset.done = 'true';
+        })
+        .catch((err) => {
+          const el = document.getElementById('test-report');
+          el.textContent = JSON.stringify({ error: err?.stack || String(err) });
+          el.dataset.done = 'error';
+        });
+    </script>
+  </body>
+</html>

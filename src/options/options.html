@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cài đặt & Lịch sử - Luyện Viết Giao Tiếp</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div class="brand">
+          <img src="../../icons/icon48.png" alt="Logo" class="brand-icon" />
+          <div>
+            <h1>Luyện Viết Giao Tiếp – Gemini Rewriter</h1>
+            <p class="subtitle">Cấu hình API Key, chuỗi Fallback 5 Model &amp; Nhật ký luyện viết</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="panel">
+          <h2>1. Kết nối Gemini API</h2>
+          <div class="field">
+            <label for="optApiKey">Gemini API Key (lưu cục bộ trên máy)</label>
+            <div class="row">
+              <input
+                id="optApiKey"
+                type="password"
+                placeholder="Dán API Key từ Google AI Studio..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="optToggleKeyBtn" class="btn secondary" type="button">Hiện</button>
+              <button id="optSaveKeyBtn" class="btn primary" type="button">Lưu</button>
+              <button id="optTestKeyBtn" class="btn secondary" type="button">Kiểm tra</button>
+            </div>
+            <p id="optKeyFeedback" class="feedback" hidden></p>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="optDisplayMode">Chế độ mặc định</label>
+              <select id="optDisplayMode">
+                <option value="replace">Thay thế trực tiếp tại chỗ</option>
+                <option value="preview">Hiện khung xem trước</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="optTone">Sắc thái giao tiếp</label>
+              <select id="optTone">
+                <option value="natural">Tự nhiên (Giao tiếp)</option>
+                <option value="polite">Lịch sự (Công việc)</option>
+                <option value="casual">Thân mật (Bạn bè)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="optTimeoutSec">Timeout mỗi model (giây)</label>
+              <input id="optTimeoutSec" type="number" min="3" max="60" value="10" />
+            </div>
+          </div>
+
+          <div class="checkbox-stack">
+            <label class="checkbox-row">
+              <input id="optIncludeTip" type="checkbox" />
+              <span>Hiển thị mẹo giao tiếp 1 dòng khi ở chế độ Xem trước</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="optSmartCooldown" type="checkbox" />
+              <span>
+                Bật Smart Cooldown (60 giây): nếu một model vừa báo quá tải (429/503), tạm đẩy xuống cuối chuỗi ở các lần bấm kế tiếp để phản hồi nhanh hơn
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>2. Phím tắt 1 chạm (Bôi đen → Bấm phím là dịch ngay)</h2>
+              <p class="hint">
+                Bôi đen câu tiếng Việt rồi bấm đúng 1 phím để chuyển ngữ ngay, không cần mở menu chuột phải.
+              </p>
+            </div>
+            <label class="checkbox-row">
+              <input id="optQuickHotkeyEnabled" type="checkbox" />
+              <span>Bật phím tắt 1 chạm</span>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="optDefaultLanguage">Ngôn ngữ dịch khi bấm phím tắt</label>
+              <select id="optDefaultLanguage">
+                <option value="en">🇬🇧 Tiếng Anh (English)</option>
+                <option value="ja">🇯🇵 Tiếng Nhật (日本語)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Phím tắt 1 chạm hiện tại</label>
+              <div class="row">
+                <code id="hotkeyDisplay" class="hotkey-pill">PrtSc (Print Screen)</code>
+                <button id="recordHotkeyBtn" class="btn secondary" type="button">
+                  Ghi phím tùy ý
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <span class="hint">Chọn nhanh:</span>
+            <button type="button" class="btn secondary small" data-preset="PrintScreen">PrtSc (Mặc định)</button>
+            <button type="button" class="btn secondary small" data-preset="Insert">Insert</button>
+            <button type="button" class="btn secondary small" data-preset="F8">F8</button>
+            <button type="button" class="btn secondary small" data-preset="Pause">Pause</button>
+          </div>
+
+          <div class="note-box">
+            <strong>Lưu ý Windows 11 với phím PrtSc:</strong> Nếu bấm <code>PrtSc</code> bị Windows mở Snipping Tool thay vì dịch, hãy tắt mục
+            <em>"Use the Print screen key to open screen capture"</em> trong <strong>Windows Settings → Accessibility → Keyboard</strong> (hoặc chọn nhanh phím <code>Insert</code> / <code>F8</code> ở trên).
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>3. Chuỗi Fallback Model (ưu tiên phản hồi nhanh nhất trước)</h2>
+              <p class="hint">
+                Ưu tiên các model siêu nhẹ/nhanh nhất để thay văn bản tức thì; nếu bị quá tải, timeout hoặc không trả lời được sẽ tự động chuyển sang model kế tiếp.
+              </p>
+            </div>
+            <button id="resetChainBtn" class="btn secondary" type="button">
+              Khôi phục mặc định (5 model)
+            </button>
+          </div>
+          <ul id="modelChainList" class="chain-list"></ul>
+          <div class="shortcut-box">
+            <div>
+              <strong>Phím tắt nhanh:</strong>
+              <code>Alt+Shift+E</code> (Tiếng Anh) · <code>Alt+Shift+J</code> (Tiếng Nhật)
+            </div>
+            <button id="openShortcutsBtn" class="btn secondary small" type="button">
+              Tùy chỉnh phím tắt Chrome
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>4. Lịch sử Luyện Viết Giao Tiếp</h2>
+              <p class="hint">Lưu tối đa 50 câu gần nhất trên máy để bạn dễ xem lại và ôn tập.</p>
+            </div>
+            <button id="clearHistoryBtn" class="btn danger" type="button">Xóa lịch sử</button>
+          </div>
+
+          <div class="row filter-row">
+            <input
+              id="historySearchInput"
+              type="search"
+              placeholder="Tìm theo câu tiếng Việt, bản dịch hoặc tên model..."
+            />
+            <select id="historyLangFilter" class="filter-select">
+              <option value="all">Tất cả ngôn ngữ</option>
+              <option value="en">🇬🇧 Tiếng Anh</option>
+              <option value="ja">🇯🇵 Tiếng Nhật</option>
+            </select>
+          </div>
+
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
